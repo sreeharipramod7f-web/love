@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Malavika ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+.hidden { display: none; }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Blurred background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('photo1.jpg') center/cover no-repeat;
+  filter: blur(20px) brightness(0.4);
+  z-index: -1;
+}
+
+/* Glass card */
+#lovePage {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4b5c;
+}
+
+.quote { font-size: 18px; margin: 10px 0; }
+#timer { font-size: 16px; margin-top: 20px; }
+
+/* Gallery */
+.gallery {
+  display:flex; overflow-x:auto; gap:10px; padding:10px;
+}
+.gallery img{
+  width:80%; border-radius:20px;
+}
+
+/* Wheel */
+#wheel {
+  margin-top: 20px;
+  border-radius:50%;
+  box-shadow:0 0 25px rgba(255,105,180,0.8), 0 0 50px rgba(255,20,147,0.6);
+  transition: transform 3s ease-out;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #ff4b5c;
+  color: white;
+  cursor: pointer;
+}
+
+canvas#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="lockScreen">
+  <h1>Enter PIN ❤️</h1>
+  <input type="password" id="pin" maxlength="4">
+  <br><br>
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="lovePage" class="hidden">
+  <h1>Love you forever Malavika ❤️</h1>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+  </div>
+
+  <p class="quote">You are my today and all of my tomorrows 💖</p>
+  <p class="quote">Every moment with you is my favorite 💖</p>
+  <p class="quote">Forever isn't long enough with you 💖</p>
+  <p class="quote">MMM idh ishtam aaynekill umma tharaneeee👉👈</p>
+
+  <div id="letter"></div>
+  <div id="timer"></div>
+
+  <!-- Spin Wheel -->
+  <h2>Spin for a Surprise 💖</h2>
+  <canvas id="wheel" width="250" height="250"></canvas><br>
+  <button onclick="spinWheel()">Spin 🎡</button>
+  <p id="result"></p>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="spinSound">
+    <source src="spin.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+function unlock() {
+  const pin = document.getElementById('pin').value;
+  if (pin === '1909') {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('lovePage').classList.remove('hidden');
+    document.getElementById('music').play();
+    startTimer(); typeLetter(); startFireworks();
+  } else alert('Wrong PIN ❤️');
+}
+
+function startTimer() {
+  const startDate = new Date('2025-01-01T00:00:00');
+  setInterval(() => {
+    const diff = new Date() - startDate;
+    const s = Math.floor(diff/1000)%60;
+    const m = Math.floor(diff/60000)%60;
+    const h = Math.floor(diff/3600000)%24;
+    const d = Math.floor(diff/86400000);
+    const w = Math.floor(d/7);
+    const mo = Math.floor(d/30);
+    document.getElementById('timer').innerHTML = `Together for:<br>${mo} months 💕<br>${w} weeks 💕<br>${d} days 💕<br>${h}h ${m}m ${s}s 💕`;
+  },1000);
+}
+
+function typeLetter(){
+  const text = "Every little moment with you feels magical... I love you endlessly 💖";
+  let i=0; const el=document.getElementById('letter');
+  const interval=setInterval(()=>{
+    el.textContent += text[i]; i++;
+    if(i>=text.length) clearInterval(interval);
+  },50);
+}
+
+// Wheel
+const wheel = document.getElementById('wheel');
+const wctx = wheel.getContext('2d');
+const options = ["Savana ₹1000 💸","Ooombee Ooombe 😄","Umma Tharum Sreene 💋","Rule Sree 👑"];
+let angle = 0;
+
+function drawWheel(){
+  const arc = (2 * Math.PI) / options.length;
+  for(let i=0;i<options.length;i++){
+    wctx.beginPath();
+    wctx.fillStyle = i%2 ? '#ff4b5c' : '#ff9a9e';
+    wctx.moveTo(125,125);
+    wctx.arc(125,125,125,i*arc,(i+1)*arc);
+    wctx.fill();
+
+    wctx.fillStyle = '#fff';
+    wctx.font = '14px Poppins';
+    wctx.save();
+    wctx.translate(125,125);
+    wctx.rotate(i*arc + arc/2);
+    wctx.fillText(options[i],50,5);
+    wctx.restore();
+  }
+}
+drawWheel();
+
+function spinWheel(){
+  document.getElementById('spinSound').play();
+  let spin = Math.random()*360 + 720;
+  angle += spin;
+  wheel.style.transform = `rotate(${angle}deg)`;
+
+  setTimeout(()=>{
+    const index = Math.floor((options.length - (angle/90)%options.length))%options.length;
+    document.getElementById('result').innerText = "You got: " + options[index];
+  },3000);
+}
+
+// Fireworks
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles=[];
+function createFirework(){
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height/2;
+  for(let i=0;i<50;i++){
+    particles.push({x,y,dx:(Math.random()-0.5)*5,dy:(Math.random()-0.5)*5,life:100});
+  }
+}
+function startFireworks(){ setInterval(createFirework,1000); animate(); }
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.dx; p.y+=p.dy; p.life--;
+    ctx.fillStyle='white'; ctx.fillRect(p.x,p.y,2,2);
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
